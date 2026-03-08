@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Only authenticated users can read automation runs
+    // Writes are done server-side via Admin SDK (bypasses these rules)
+    match /automation_runs/{document} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}

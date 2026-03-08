@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LaunchBox — Role Differentiation Guide</title>
+  <style>
+    :root {
+      --brand: #6366f1;
+      --brand-light: #818cf8;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 2rem;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    h1 { font-size: 1.5rem; font-weight: 600; margin: 0 0 0.25rem; }
+    .subtitle { color: var(--muted); font-size: 0.9rem; }
+    .tabs {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .tab {
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+    .tab:hover { border-color: var(--brand-light); }
+    .tab.active {
+      background: var(--brand);
+      border-color: var(--brand);
+    }
+    .panel {
+      display: none;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 1.5rem;
+      background: var(--surface);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .panel.active { display: block; }
+    .panel h2 { font-size: 1.1rem; margin: 0 0 1rem; color: var(--brand-light); }
+    .panel h3 { font-size: 0.95rem; margin: 1rem 0 0.5rem; color: var(--text); }
+    .panel ul { margin: 0; padding-left: 1.25rem; }
+    .panel li { margin-bottom: 0.35rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.9rem 0;
+      font-size: 0.9rem;
+    }
+    th, td { padding: 0.5rem 0.75rem; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 500; }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .badge-admin { background: #4c1d95; color: #c4b5fd; }
+    .badge-user { background: #065f46; color: #6ee7b7; }
+    .badge-agency { background: #1e3a5f; color: #7dd3fc; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>LaunchBox — Role Differentiation Guide</h1>
+    <p class="subtitle">Admin · End User · Agency Tier — what each role sees and controls</p>
+  </header>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" role="tab" aria-selected="true" data-tab="user">Community Member (Subscriber)</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="admin">White-Label Admin</button>
+    <button class="tab" role="tab" aria-selected="false" data-tab="agency">Agency Tier</button>
+  </div>
+
+  <div id="panel-user" class="panel active" role="tabpanel">
+    <h2><span class="badge badge-user">End User</span> What subscribers see and use</h2>
+    <p>Everything your white-label partners sell to their audience.</p>
+    <h3>AI App Suite</h3>
+    <ul>
+      <li>All 8 apps (if enabled by admin): Creative Studio, video editing, writing, planning, etc.</li>
+      <li>Token purchase and usage</li>
+      <li>View token balance</li>
+    </ul>
+    <h3>Courses & Resources</h3>
+    <ul>
+      <li>Access to courses/modules assigned by admin</li>
+    </ul>
+    <h3>Community</h3>
+    <ul>
+      <li>Feed, posts, comments, DMs (if enabled)</li>
+    </ul>
+    <h3>Billing</h3>
+    <ul>
+      <li>Their own subscription — upgrade, downgrade, cancel</li>
+    </ul>
+    <h3>Cannot do</h3>
+    <ul>
+      <li>Create courses, manage users, change pricing, access admin tools, see other members' data</li>
+    </ul>
+  </div>
+
+  <div id="panel-admin" class="panel" role="tabpanel">
+    <h2><span class="badge badge-admin">Admin</span> What white-label partners control</h2>
+    <p>Full operator toolkit — in addition to everything a member can do.</p>
+    <h3>Platform Setup</h3>
+    <ul>
+      <li>Branding, domain, colors, logo</li>
+    </ul>
+    <h3>Stripe & Billing</h3>
+    <ul>
+      <li>Pricing logic, subscription tiers, payment settings</li>
+    </ul>
+    <h3>User Management</h3>
+    <ul>
+      <li>Invite, remove, assign roles, view member list</li>
+    </ul>
+    <h3>Course Creation</h3>
+    <ul>
+      <li>Manual course builder + AI course plan generator</li>
+    </ul>
+    <h3>Admin-Only Tools</h3>
+    <ul>
+      <li>Marketing Wizard — campaigns, landing pages, funnels</li>
+      <li>Content Engine — batch content creation, scheduling</li>
+    </ul>
+    <h3>App Visibility</h3>
+    <ul>
+      <li>Toggle which AI apps members see</li>
+      <li>Hide entire app suite if desired — "a toggle, not a rebuild"</li>
+      <li>Admin always has full AI access regardless</li>
+    </ul>
+    <h3>Token Configuration</h3>
+    <ul>
+      <li>Set token packs, pricing for members</li>
+    </ul>
+  </div>
+
+  <div id="panel-agency" class="panel" role="tabpanel">
+    <h2><span class="badge badge-agency">Agency</span> How Agency Tier differs (Hatch model)</h2>
+    <p>Institutional customers — cohorts, learning, community at scale.</p>
+    <table>
+      <thead>
+        <tr><th>Dimension</th><th>White-Label</th><th>Agency Tier</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Billing</td><td>Forever-subscriber model</td><td>Active cohort seat billing</td></tr>
+        <tr><td>Alumni</td><td>Pays or churns</td><td>Alumni → free tier</td></tr>
+        <tr><td>Cohorts</td><td>Single community</td><td>Multiple subcommunities</td></tr>
+        <tr><td>Module Access</td><td>All-or-nothing</td><td>Cohort restrictions</td></tr>
+        <tr><td>AI Tools</td><td>Optional for members</td><td>Optional — hide for clean LMS</td></tr>
+      </tbody>
+    </table>
+    <h3>Pricing (current)</h3>
+    <table>
+      <thead>
+        <tr><th>Tier</th><th>Seats</th><th>Monthly</th><th>Annual</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Cohort Starter</td><td>Up to 100</td><td>$199/mo</td><td>$149/mo ($1,788/yr)</td></tr>
+        <tr><td>Cohort Pro</td><td>Up to 250</td><td>$299/mo</td><td>$249/mo ($2,988/yr)</td></tr>
+        <tr><td>Cohort Enterprise</td><td>Up to 500</td><td>$499/mo</td><td>$399/mo ($4,788/yr)</td></tr>
+      </tbody>
+    </table>
+    <p><em>AI Add-on: Optional per tier — +$5/active seat when app suite enabled for members.</em></p>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const panels = document.querySelectorAll('.panel');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.tab;
+        tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        panels.forEach(p => {
+          p.classList.remove('active');
+          p.classList.toggle('active', p.id === `panel-${target}`);
+        });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+  </script>
+</body>
+</html>
