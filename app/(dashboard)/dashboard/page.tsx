@@ -14,6 +14,7 @@ const NAME_OPTIONS = [
   { value: "", label: "All jobs" },
   { value: "weekly-inbox", label: "Weekly Inbox" },
   { value: "heartbeat", label: "Heartbeat" },
+  { value: "drive-to-clickup", label: "Drive → ClickUp" },
 ];
 
 export default function DashboardPage() {

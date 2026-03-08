@@ -7,5 +7,9 @@ service cloud.firestore {
       allow read: if request.auth != null;
       allow write: if false;
     }
+    match /processed_drive_files/{document} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
   }
 }

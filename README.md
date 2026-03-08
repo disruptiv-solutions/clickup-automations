@@ -23,6 +23,20 @@ npm install
 npm run dev
 ```
 
+## Drive → ClickUp Automation
+
+When a new file is added to a Google Drive folder, a task is created in a ClickUp list.
+
+**Setup:**
+1. Enable **Google Drive API** in [Google Cloud Console](https://console.cloud.google.com) (same project as Firebase).
+2. Use your Firebase service account JSON for `GOOGLE_SERVICE_ACCOUNT` (or create a separate one).
+3. Share the Drive folder with the service account email (e.g. `xxx@project.iam.gserviceaccount.com`) as Editor.
+4. Get your ClickUp API token from [ClickUp Settings → Apps](https://app.clickup.com/settings/apps).
+5. Get the list ID from the ClickUp list URL or via the API.
+6. Set `GOOGLE_DRIVE_FOLDER_ID`, `CLICKUP_LIST_ID`, and `CLICKUP_API_TOKEN` in Vercel.
+
+The cron runs daily at 9:00 UTC. New files from the last 7 days are checked; each new file creates one ClickUp task with the file name and a link.
+
 ## Deployment
 
 Deploy to Vercel and configure environment variables. Cron jobs run on the schedule defined in `vercel.json`.
